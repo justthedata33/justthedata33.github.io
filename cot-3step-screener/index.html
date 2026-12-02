@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Just the Data | COT 3-Step Screener</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0e1116;color:#e6eefc;font-family:"Space Grotesk",system-ui,sans-serif;padding:28px 20px 60px}
+.wrap{max-width:1500px;margin:0 auto}
+h1{font-size:26px;margin:0 0 4px}
+h2{font-size:20px;margin:34px 0 8px}
+.sub{color:#8fa89a;font-family:"JetBrains Mono",monospace;font-size:12px;margin-bottom:18px}
+p,li{color:#b7c8bd;font-size:14px;line-height:1.5;max-width:1100px}
+p{margin:0 0 12px}
+a{color:#87CEFA}
+img.chart{width:100%;max-width:1500px;height:auto;display:block;border:1px solid #2a5db0;border-radius:6px;margin:8px 0 14px}
+.tw{overflow-x:auto;border:1px solid #2a5db0;border-radius:6px;background:#0a1530;margin:0 0 14px}
+table{border-collapse:collapse;width:100%;font-size:12.5px;font-variant-numeric:tabular-nums}
+th,td{padding:4px 10px;text-align:center;white-space:nowrap;border:1px solid rgba(42,93,176,.45)}
+th{background:#12306a}
+td:first-child,th:first-child{text-align:left}
+.pos{color:#3ddc97}.neg{color:#ff5c7a}.dim{color:#6b7fa6}.new{color:#f5c542;font-weight:700}
+footer{color:#6b7078;font-size:12px;margin-top:24px}
+</style></head>
+<body><div class="wrap">
+<p><a href="../metrics/">&larr; Back to Metrics</a></p>
+<h1>COT 3-Step Screener</h1>
+<div class="sub">Private. Latest CFTC report: November 24, 2026 (positions as of Tuesday, released Friday). Built Dec 02, 2026 12:42 AM ET.</div>
+<p>COT Index (0-100) = where this week's net position (longs minus shorts) sits between its lowest (0) and highest (100)
+of the last 156 weeks (3 years). Commercials = Producer/Merchant only (no Swap Dealers). Managed Money = hedge funds / CTAs.
+Small Traders = everyone outside Commercials and Managed Money, matching the COT Market Line Charts.
+Speculators = Managed Money or Small Traders (either one, or both).</p>
+
+<h2>Last 12 Weeks &mdash; Weekly Lights</h2>
+<p>Each week stands alone. <b>E</b> = Extreme: green when Commercials &lt; 20 and speculators &gt; 80, red when
+Commercials &gt; 80 and speculators &lt; 20, grey otherwise. <b>M</b> = Managed Money net position vs last week:
+green higher, red lower. <b>P</b> = weekly close vs last week: green above last week's high, red below last week's low,
+grey inside. A full short reversal week reads green-red-red; a full long reversal week reads red-green-green.</p>
+<a href="lights.png?v=202612020042"><img class="chart" src="lights.png?v=202612020042" alt="COT 3-step weekly lights"></a>
+
+<h2>3-Step Reversal Tracker</h2>
+<p>Short reversal: (1) Commercials &lt; 20 and a speculator group &gt; 80, with neither speculator group below 20;
+(2) Managed Money net position falls vs the prior week; (3) weekly close below the prior week's low.
+Hold until a weekly close above the prior week's high and a Managed Money rise in the same week.
+Long reversal is the mirror image. An extreme stays alive for 8 weeks. Entry price = that week's close.
+Prices = Yahoo Finance continuous futures (small jumps when contracts roll).</p>
+<div class="tw"><table><thead><tr><th>Market</th><th>Status</th><th>Step 1 (extreme)</th><th>Step 2 (MM turn)</th><th>Step 3 (break)</th><th>Entry date</th><th>Entry price</th><th>Last close</th><th>Open P/L %</th><th>Comm idx</th><th>MM idx</th><th>Small idx</th><th>Last week in data</th></tr></thead><tbody><tr><td>Cocoa</td><td class="new">NEW LONG SIGNAL</td><td>2026-09-25 (MM)</td><td>2026-10-02</td><td>2026-11-27</td><td>2026-11-27</td><td>5,385.00</td><td>5,385.00</td><td class="">+0.00%</td><td>74</td><td>7</td><td>84</td><td>2026-11-27</td></tr><tr><td>Soybeans</td><td class="new">EXIT SIGNAL (flat)</td><td class="dim">&mdash;</td><td class="dim">&mdash;</td><td class="dim">&mdash;</td><td class="dim">&mdash;</td><td class="dim">&mdash;</td><td>1,266.25</td><td class="dim">&mdash;</td><td>29</td><td>69</td><td>43</td><td>2026-11-27</td></tr><tr><td>Copper</td><td class="pos">SHORT ACTIVE</td><td>2026-08-14 (MM)</td><td>2026-08-21</td><td>2026-10-02</td><td>2026-10-02</td><td>6.492</td><td>5.517</td><td class="pos">+15.02%</td><td>83</td><td>53</td><td>0</td><td>2026-11-27</td></tr><tr><td>Corn</td><td class="pos">SHORT ACTIVE</td><td>2026-08-21 (MM)</td><td>2026-09-25</td><td>2026-10-02</td><td>2026-10-02</td><td>497.75</td><td>446.75</td><td class="pos">+10.25%</td><td>55</td><td>37</td><td>91</td><td>2026-11-27</td></tr><tr><td>Cotton</td><td class="pos">SHORT ACTIVE</td><td>2026-08-14 (MM)</td><td>2026-09-11</td><td>2026-09-18</td><td>2026-09-18</td><td>77.38</td><td>81.07</td><td class="neg">-4.77%</td><td>30</td><td>68</td><td>48</td><td>2026-11-27</td></tr><tr><td>Live Cattle</td><td class="pos">LONG ACTIVE</td><td>2026-11-13 (MM)</td><td>2026-11-20</td><td>2026-11-20</td><td>2026-11-20</td><td>223.00</td><td>224.35</td><td class="pos">+0.61%</td><td>81</td><td>23</td><td>65</td><td>2026-11-27</td></tr><tr><td>Sugar #11</td><td class="pos">SHORT ACTIVE</td><td>2026-10-09 (MM)</td><td>2026-10-30</td><td>2026-10-30</td><td>2026-10-30</td><td>19.36</td><td>18.77</td><td class="pos">+3.05%</td><td>26</td><td>78</td><td>52</td><td>2026-11-27</td></tr><tr><td>Wheat (KC HRW)</td><td class="pos">SHORT ACTIVE</td><td>2026-07-24 (MM)</td><td>2026-08-14</td><td>2026-09-11</td><td>2026-09-11</td><td>784.00</td><td>608.00</td><td class="pos">+22.45%</td><td>71</td><td>42</td><td>39</td><td>2026-11-27</td></tr><tr><td>Wheat (SRW)</td><td class="pos">SHORT ACTIVE</td><td>2026-07-31 (MM)</td><td>2026-08-07</td><td>2026-09-11</td><td>2026-09-11</td><td>707.00</td><td>566.50</td><td class="pos">+19.87%</td><td>67</td><td>28</td><td>70</td><td>2026-11-27</td></tr><tr><td>Coffee</td><td class="">LONG setup: steps 1+2 met, waiting for step 3</td><td>2026-10-16 (MM)</td><td>2026-10-23</td><td class="dim">&mdash;</td><td class="dim">&mdash;</td><td class="dim">&mdash;</td><td>280.85</td><td class="dim">&mdash;</td><td>88</td><td>0</td><td>61</td><td>2026-11-27</td></tr><tr><td>Platinum</td><td class="">LONG setup: steps 1+2 met, waiting for step 3</td><td>2026-09-11 (Small)</td><td>2026-09-11</td><td class="dim">&mdash;</td><td class="dim">&mdash;</td><td class="dim">&mdash;</td><td>1,313.90</td><td class="dim">&mdash;</td><td>100</td><td>35</td><td>20</td><td>2026-11-27</td></tr><tr><td>Silver</td><td class="">LONG setup: step 1 met, waiting for step 2</td><td>2026-11-20 (MM)</td><td class="dim">&mdash;</td><td class="dim">&mdash;</td><td class="dim">&mdash;</td><td class="dim">&mdash;</td><td>43.17</td><td class="dim">&mdash;</td><td>100</td><td>14</td><td>48</td><td>2026-11-27</td></tr><tr><td>Crude Oil WTI</td><td class="dim">No setup</td><td class="dim">&mdash;</td><td class="dim">&mdash;</td><td class="dim">&mdash;</td><td class="dim">&mdash;</td><td class="dim">&mdash;</td><td>83.08</td><td class="dim">&mdash;</td><td>83</td><td>98</td><td>1</td><td>2026-11-27</td></tr><tr><td>Gold</td><td class="dim">No setup</td><td class="dim">&mdash;</td><td class="dim">&mdash;</td><td class="dim">&mdash;</td><td class="dim">&mdash;</td><td class="dim">&mdash;</td><td>3,639.60</td><td class="dim">&mdash;</td><td>97</td><td>36</td><td>36</td><td>2026-11-27</td></tr><tr><td>Lean Hogs</td><td class="dim">No setup</td><td class="dim">&mdash;</td><td class="dim">&mdash;</td><td class="dim">&mdash;</td><td class="dim">&mdash;</td><td class="dim">&mdash;</td><td>50.98</td><td class="dim">&mdash;</td><td>100</td><td>0</td><td>100</td><td>2026-11-27</td></tr><tr><td>Natural Gas</td><td class="dim">No setup</td><td class="dim">&mdash;</td><td class="dim">&mdash;</td><td class="dim">&mdash;</td><td class="dim">&mdash;</td><td class="dim">&mdash;</td><td>3.491</td><td class="dim">&mdash;</td><td>90</td><td>0</td><td>96</td><td>2026-11-27</td></tr><tr><td>Orange Juice</td><td class="dim">No setup</td><td class="dim">&mdash;</td><td class="dim">&mdash;</td><td class="dim">&mdash;</td><td class="dim">&mdash;</td><td class="dim">&mdash;</td><td>123.35</td><td class="dim">&mdash;</td><td>88</td><td>21</td><td>45</td><td>2026-11-27</td></tr><tr><td>Palladium</td><td class="dim">No setup</td><td class="dim">&mdash;</td><td class="dim">&mdash;</td><td class="dim">&mdash;</td><td class="dim">&mdash;</td><td class="dim">&mdash;</td><td>878.80</td><td class="dim">&mdash;</td><td>84</td><td>0</td><td>100</td><td>2026-11-27</td></tr></tbody></table></div>
+
+<footer>Just the Data. Research only, not investment advice.</footer>
+</div></body></html>
