@@ -1,0 +1,114 @@
+{
+ "built": "December 02, 2026 04:31 PM ET",
+ "version": 1796247103,
+ "charts": [
+  {
+   "label": "CRUDE OIL",
+   "slug": "crude-oil",
+   "ticker": "CL=F",
+   "report": "Nov 24, 2026"
+  },
+  {
+   "label": "GOLD",
+   "slug": "gold",
+   "ticker": "GC=F",
+   "report": "Nov 24, 2026"
+  },
+  {
+   "label": "SILVER",
+   "slug": "silver",
+   "ticker": "SI=F",
+   "report": "Nov 24, 2026"
+  },
+  {
+   "label": "COPPER",
+   "slug": "copper",
+   "ticker": "HG=F",
+   "report": "Nov 24, 2026"
+  },
+  {
+   "label": "PLATINUM",
+   "slug": "platinum",
+   "ticker": "PL=F",
+   "report": "Nov 24, 2026"
+  },
+  {
+   "label": "PALLADIUM",
+   "slug": "palladium",
+   "ticker": "PA=F",
+   "report": "Nov 24, 2026"
+  },
+  {
+   "label": "CORN",
+   "slug": "corn",
+   "ticker": "ZC=F",
+   "report": "Nov 24, 2026"
+  },
+  {
+   "label": "SOYBEANS",
+   "slug": "soybeans",
+   "ticker": "ZS=F",
+   "report": "Nov 24, 2026"
+  },
+  {
+   "label": "WHEAT HRW",
+   "slug": "wheat-hrw",
+   "ticker": "KE=F",
+   "report": "Nov 24, 2026"
+  },
+  {
+   "label": "WHEAT SRW",
+   "slug": "wheat-srw",
+   "ticker": "ZW=F",
+   "report": "Nov 24, 2026"
+  },
+  {
+   "label": "COTTON",
+   "slug": "cotton",
+   "ticker": "CT=F",
+   "report": "Nov 24, 2026"
+  },
+  {
+   "label": "SUGAR",
+   "slug": "sugar",
+   "ticker": "SB=F",
+   "report": "Nov 24, 2026"
+  },
+  {
+   "label": "COCOA",
+   "slug": "cocoa",
+   "ticker": "CC=F",
+   "report": "Nov 24, 2026"
+  },
+  {
+   "label": "COFFEE",
+   "slug": "coffee",
+   "ticker": "KC=F",
+   "report": "Nov 24, 2026"
+  },
+  {
+   "label": "ORANGE JUICE",
+   "slug": "orange-juice",
+   "ticker": "OJ=F",
+   "report": "Nov 24, 2026"
+  },
+  {
+   "label": "LIVE CATTLE",
+   "slug": "live-cattle",
+   "ticker": "LE=F",
+   "report": "Nov 24, 2026"
+  },
+  {
+   "label": "LEAN HOGS",
+   "slug": "lean-hogs",
+   "ticker": "HE=F",
+   "report": "Nov 24, 2026"
+  },
+  {
+   "label": "NATURAL GAS",
+   "slug": "natural-gas",
+   "ticker": "NG=F",
+   "report": "Nov 24, 2026"
+  }
+ ]
+}
