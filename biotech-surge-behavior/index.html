@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Just the Data | Biotech Surge Behavior</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0e1116;color:#e6eefc;font-family:"Space Grotesk",system-ui,sans-serif;padding:28px 20px 60px}
+.wrap{max-width:1400px;margin:0 auto}
+h1{font-size:26px;margin:0 0 4px}
+h2{font-size:20px;margin:38px 0 8px}
+h3{font-size:15px;margin:18px 0 8px;color:#b7c8bd}
+.sub{color:#8fa89a;font-family:"JetBrains Mono",monospace;font-size:12px;margin-bottom:18px}
+p{color:#b7c8bd;font-size:14px;line-height:1.5;margin:0 0 12px;max-width:1100px}
+a{color:#87CEFA}
+img.chart{width:100%;max-width:1300px;height:auto;display:block;border:1px solid #2a5db0;border-radius:6px;margin:8px 0 14px}
+.tw{overflow-x:auto;border:1px solid #2a5db0;border-radius:6px;background:#0a1530;margin:0 0 14px;max-width:1300px}
+table{border-collapse:collapse;width:100%;font-size:12.5px;font-variant-numeric:tabular-nums}
+th,td{padding:4px 10px;text-align:center;white-space:nowrap;border:1px solid rgba(42,93,176,.45)}
+th{background:#12306a}
+td:first-child,th:first-child{text-align:left}
+.dim{color:#6b7fa6}
+footer{color:#6b7078;font-size:12px;margin-top:24px}
+</style></head>
+<body><div class="wrap">
+<p><a href="../metrics/">&larr; Back to Metrics</a></p>
+<h1>Biotech Surge Behavior</h1>
+<div class="sub">Private. Built Dec 01, 2026 08:21 PM ET. 125 small and micro-cap biotech/pharma stocks &middot; Dec 04, 2023 to Dec 01, 2026 &middot; 311 stock-years &middot; 458 distinct 20%+ surge events (about one per stock every 248 days).</div>
+<p>A surge day = a stock closing at least 20% above its prior close. Surge days within 7 calendar days of an earlier one count as the same event.
+Each study below has its own chart and table; none are combined. A stock-day is one stock on one trading day; n = stock-days behind a bar,
+and gray bars (under 200) are unreliable. Windows overlap in time, so treat the numbers as rough. Large companies, delisted stocks,
+stocks under $1 and very thinly traded days are left out. Prices from Yahoo Finance.</p>
+
+<h2>1 &mdash; How big are the surges, and how often?</h2>
+<p>Every one-day close-to-close gain of 10% or more, grouped by size. Per stock-year = surge days per stock per year.</p>
+<a href="chart1_surge_sizes.png?v=1796174423"><img class="chart" src="chart1_surge_sizes.png?v=1796174423" alt="One-day surges by size" loading="lazy"></a>
+<div class="tw"><table><thead><tr><th>Surge size</th><th>Surge days</th><th>Per stock-year</th><th>1 in N stock-days</th></tr></thead><tbody><tr><td>10%-15%</td><td>1,573</td><td>5.055</td><td>50</td></tr><tr><td>15%-20%</td><td>523</td><td>1.681</td><td>150</td></tr><tr><td>20%-30%</td><td>334</td><td>1.073</td><td>235</td></tr><tr><td>30%-50%</td><td>134</td><td>0.431</td><td>585</td></tr><tr><td>50%-100%</td><td>61</td><td>0.196</td><td>1,285</td></tr><tr><td>100%+</td><td>26</td><td>0.084</td><td>3,016</td></tr></tbody></table></div>
+
+<h2>2 &mdash; Streaks: does having surged before raise the odds?</h2>
+<p>Stocks grouped by how many distinct 20%+ surges they had already had in the data window. Each bar = the share of those days followed by another surge within the next 30, 90, 180 or 365 days.
+A stock showing 0 prior may have surged before the window. Stocks with many surges are mostly surge-prone stocks to begin with.</p>
+<a href="chart2_streaks.png?v=1796174423"><img class="chart" src="chart2_streaks.png?v=1796174423" alt="Chance of a surge by number of prior surges" loading="lazy"></a>
+<div class="tw"><table><thead><tr><th>Prior surges</th><th>Stock-days</th><th>within 30d (%)</th><th>within 90d (%)</th><th>within 180d (%)</th><th>within 365d (%)</th></tr></thead><tbody><tr><td>0 prior</td><td>24,130</td><td>7.5</td><td>18.6</td><td>31.2</td><td>52.4</td></tr><tr><td>1 prior</td><td>18,697</td><td>8.7</td><td>23.6</td><td>41.6</td><td>65.7</td></tr><tr><td>2 prior</td><td>13,391</td><td>10.2</td><td>25.5</td><td>43.6</td><td>72.6</td></tr><tr><td>3 prior</td><td>7,692</td><td>10.9</td><td>27.2</td><td>47.1</td><td>78.7</td></tr><tr><td>4+ prior</td><td>14,501</td><td>15.5</td><td>34.8</td><td>54.5</td><td>76.4</td></tr></tbody></table></div>
+
+<h2>3 &mdash; Volatility, surge days removed</h2>
+<p>Volatility = the typical size of a stock's daily % swing over the prior 20 trading days. Here any 20%+ day is dropped from that 20-day window,
+so a past surge cannot inflate the reading. Each bar = the chance of a 20%+ surge within 30 days. The orange line is the average for all days;
+Vs average = the bar divided by that average.</p>
+<a href="chart3_volatility_clean.png?v=1796174423"><img class="chart" src="chart3_volatility_clean.png?v=1796174423" alt="Chance of a surge by volatility, surge days removed" loading="lazy"></a>
+<div class="tw"><table><thead><tr><th>20-day volatility</th><th>Stock-days</th><th>Chance %</th><th>Vs average</th></tr></thead><tbody><tr><td>under 3%</td><td>14,538</td><td>4.2</td><td>0.42</td></tr><tr><td>3%-4%</td><td>18,681</td><td>7.5</td><td>0.75</td></tr><tr><td>4%-5%</td><td>16,432</td><td>9.6</td><td>0.96</td></tr><tr><td>5%-6%</td><td>11,420</td><td>11.5</td><td>1.16</td></tr><tr><td>6%-8%</td><td>9,826</td><td>15.3</td><td>1.54</td></tr><tr><td>8%-10%</td><td>2,952</td><td>25.3</td><td>2.54</td></tr><tr><td>10%+</td><td>2,453</td><td>18.9</td><td>1.89</td></tr></tbody></table></div>
+
+<h2>4 &mdash; Volatility, all days</h2>
+<p>Same test, but past surge days stay in the volatility reading. This partly measures "this stock just surged", so the top bins read higher than the version above.</p>
+<a href="chart4_volatility_all.png?v=1796174423"><img class="chart" src="chart4_volatility_all.png?v=1796174423" alt="Chance of a surge by volatility, all days" loading="lazy"></a>
+<div class="tw"><table><thead><tr><th>20-day volatility</th><th>Stock-days</th><th>Chance %</th><th>Vs average</th></tr></thead><tbody><tr><td>under 3%</td><td>14,269</td><td>4.1</td><td>0.41</td></tr><tr><td>3%-4%</td><td>17,828</td><td>7.3</td><td>0.73</td></tr><tr><td>4%-5%</td><td>15,027</td><td>9.1</td><td>0.91</td></tr><tr><td>5%-6%</td><td>9,984</td><td>11.1</td><td>1.12</td></tr><tr><td>6%-8%</td><td>9,429</td><td>13.9</td><td>1.39</td></tr><tr><td>8%-10%</td><td>4,063</td><td>18.6</td><td>1.86</td></tr><tr><td>10%+</td><td>5,727</td><td>21.1</td><td>2.11</td></tr></tbody></table></div>
+
+<h2>5 &mdash; Overdue: days since the last surge</h2>
+<p>Only days where the stock had at least one earlier surge in the window. Bars group days by time since that last surge; one edge is the all-stock average gap (248 days).
+Each bar = the chance of a 20%+ surge within 30 days. If lateness made a surge more likely, the bars would rise to the right.</p>
+<a href="chart5_overdue_days.png?v=1796174423"><img class="chart" src="chart5_overdue_days.png?v=1796174423" alt="Chance of a surge by days since the last surge" loading="lazy"></a>
+<div class="tw"><table><thead><tr><th>Days since last surge</th><th>Stock-days</th><th>Chance %</th><th>Vs average</th></tr></thead><tbody><tr><td>0-30d</td><td>8,127</td><td>18.6</td><td>1.67</td></tr><tr><td>30-60d</td><td>6,428</td><td>13.3</td><td>1.20</td></tr><tr><td>60-90d</td><td>5,230</td><td>10.8</td><td>0.97</td></tr><tr><td>90-180d</td><td>11,935</td><td>10.1</td><td>0.91</td></tr><tr><td>180-248d</td><td>6,270</td><td>9.8</td><td>0.88</td></tr><tr><td>248-365d</td><td>7,131</td><td>7.3</td><td>0.66</td></tr><tr><td>365-540d</td><td>4,710</td><td>9.3</td><td>0.84</td></tr><tr><td>540d+</td><td>2,767</td><td>5.2</td><td>0.47</td></tr></tbody></table></div>
+
+<h2>6 &mdash; Overdue: against each stock's own average gap</h2>
+<p>Only stocks with at least 2 earlier surges. Time since the last surge is divided by that stock's own average time between its earlier surges (using only events before the day tested).
+1.0x = exactly on schedule, 2.0x = twice as long as normal. Each bar = the chance of a 20%+ surge within 30 days.</p>
+<a href="chart6_overdue_own_gap.png?v=1796174423"><img class="chart" src="chart6_overdue_own_gap.png?v=1796174423" alt="Chance of a surge by lateness against the stock&#x27;s own average gap" loading="lazy"></a>
+<div class="tw"><table><thead><tr><th>Time since last surge</th><th>Stock-days</th><th>Chance %</th><th>Vs average</th></tr></thead><tbody><tr><td>0-0.5x</td><td>12,089</td><td>15.6</td><td>1.25</td></tr><tr><td>0.5-1x</td><td>6,952</td><td>10.1</td><td>0.81</td></tr><tr><td>1-1.5x</td><td>4,272</td><td>11.1</td><td>0.89</td></tr><tr><td>1.5-2x</td><td>2,866</td><td>9.0</td><td>0.72</td></tr><tr><td>2-3x</td><td>3,253</td><td>9.6</td><td>0.77</td></tr><tr><td>3x+</td><td>4,718</td><td>13.1</td><td>1.05</td></tr></tbody></table></div>
+
+<footer>Just the Data. Research only, not investment advice.</footer>
+</div></body></html>
