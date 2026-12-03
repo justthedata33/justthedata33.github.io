@@ -76,7 +76,7 @@ details.sig summary:hover{color:var(--green)}
 </style></head>
 <body><div class="wrap">
 <h1>Metrics</h1>
-<div class="sub">Private. Built Dec 02, 2026 07:07 PM ET</div>
+<div class="sub">Private. Built Dec 03, 2026 09:45 AM ET</div>
 <div class="btns"><button class="btn" type="button" aria-selected="false">Managed Money Correlations</button>
 <button class="btn" type="button" aria-selected="false">SPY Reversal Study</button>
 <button class="btn" type="button" aria-selected="false">ETF Reversal Study</button>
@@ -104,9 +104,9 @@ details.sig summary:hover{color:var(--green)}
 <p class="note">Threshold = minimum average of the 13W, 26W and 52W correlation between price and net managed money at entry. Each threshold is its own independent backtest, so do not add results across thresholds. Net P/L = sum of trade returns (%) for trades exiting that year. Continuous futures, no fees, slippage or roll costs. Few trades per row means weak statistics.</p></section>
 <section hidden><h2>SPY Reversal Study</h2><div class="sum"><span>SPY &middot; 1993 through 2026-11-10</span><span>90 SMA regime</span><span>touch within 21 calendar days</span><span>short strike = 0.674 x VIX-implied 45 DTE move (~25 delta)</span></div>
 
-<a href="spy_reversal_study.png?v=1796256422"><img class="chart" src="spy_reversal_study.png?v=1796256422" alt="SPY reversal study chart"></a>
+<a href="spy_reversal_study.png?v=1796309110"><img class="chart" src="spy_reversal_study.png?v=1796309110" alt="SPY reversal study chart"></a>
 <div class="cols"><div><h3>BUY setups: above 90 SMA, week down (put credit spreads)</h3><div class="tw"><table><thead><tr><th>Entry bin</th><th>n</th><th>Reverses 1.0%</th><th>Reverses 1.5%</th><th>Reverses 2.0%</th><th>Short strike touched (0.674 SD)</th><th>Avg strike distance</th></tr></thead><tbody><tr><td class="mk">1.0-1.5%</td><td>234</td><td>85.9%</td><td>77.3%</td><td>63.2%</td><td>14.5%</td><td>4.53%</td></tr><tr><td class="mk">1.5-2.0%</td><td>156</td><td>86.5%</td><td>77.6%</td><td>69.2%</td><td>18.6%</td><td>4.97%</td></tr><tr><td class="mk">2.0%+</td><td>128</td><td>86.7%</td><td>79.7%</td><td>76.6%</td><td>14.8%</td><td>5.53%</td></tr></tbody></table></div></div><div><h3>SELL setups: below 90 SMA, week up (call credit spreads)</h3><div class="tw"><table><thead><tr><th>Entry bin</th><th>n</th><th>Reverses 1.0%</th><th>Reverses 1.5%</th><th>Reverses 2.0%</th><th>Short strike touched (0.674 SD)</th><th>Avg strike distance</th></tr></thead><tbody><tr><td class="mk">1.0-1.5%</td><td>107</td><td>78.5%</td><td>73.8%</td><td>68.2%</td><td>17.8%</td><td>5.86%</td></tr><tr><td class="mk">1.5-2.0%</td><td>97</td><td>74.2%</td><td>69.1%</td><td>65.0%</td><td>19.6%</td><td>5.76%</td></tr><tr><td class="mk">2.0%+</td><td>135</td><td>73.3%</td><td>67.4%</td><td>63.0%</td><td>15.6%</td><td>6.81%</td></tr></tbody></table></div></div></div>
-<a href="spy_reversal_vix.png?v=1796256422"><img class="chart" src="spy_reversal_vix.png?v=1796256422" alt="SPY weekly move bins by VIX regime"></a>
+<a href="spy_reversal_vix.png?v=1796309110"><img class="chart" src="spy_reversal_vix.png?v=1796309110" alt="SPY weekly move bins by VIX regime"></a>
 
 <p class="note">Weekly move = week-to-date % change at the daily close vs the prior Friday close. Entry = first close in a week that lands in a bin (one entry per bin per week). Reverses X% = the daily high (buy) or low (sell) reached X% back from the entry price within 21 calendar days. Short strike touched = price reached the estimated 25 delta short strike against the trade in the same window. Touches, not closes.</p></section>
 <section hidden><h2>ETF Reversal Study</h2><div class="sum"><span>40 ETFs &middot; full history through 2026-11-10</span><span>90 SMA regime</span><span>σ = 52-week std of weekly % changes</span><span>touch within 21 trading days</span></div>
@@ -159,7 +159,10 @@ details.sig summary:hover{color:var(--green)}
 <div class="ctl cc-ctl">
 <label>Commodity <select class="pick" id="cs-market"></select></label>
 <label>Trading group <select class="pick" id="cs-group"></select></label></div>
-<div class="cc-box"><canvas id="cs-canvas"></canvas></div>
+<div class="cc-box" style="background:#0d0f14"><canvas id="cs-canvas"></canvas></div>
+<div class="ctl cc-ctl" style="margin-top:12px">
+<button type="button" class="cs-dl" data-w="1920" data-h="1080" style="min-height:42px;padding:0 18px;border-radius:10px;border:1px solid #aab3bd;background:#1e2229;color:#eef3f0;font:600 14px 'Space Grotesk',system-ui,sans-serif;cursor:pointer">Download PNG 16:9 (YouTube)</button>
+<button type="button" class="cs-dl" data-w="1920" data-h="1440" style="min-height:42px;padding:0 18px;border-radius:10px;border:1px solid #aab3bd;background:#1e2229;color:#eef3f0;font:600 14px 'Space Grotesk',system-ui,sans-serif;cursor:pointer">Download PNG 4:3 (Substack)</button></div>
 <p class="note"><b>Chart.</b> Red line (left axis) = the selected commodity's futures price, weekly close
 (Yahoo Finance, same prices as the COT Market Line Charts). Colored line (right axis) = the selected trading
 group's COT Index (Commercials = white, Managed Money = orange, Small Traders = yellow): its net position (long contracts minus short contracts) from the CFTC Disaggregated
@@ -167,7 +170,7 @@ Commitments of Traders report, futures only, placed between its lowest (0) and h
 156 weeks (3 years). Dashed lines = 80, 50 and 20. Same 156 weeks and same numbers as the
 <a href="../cot-line-charts/">COT Market Line Charts</a>. Commercials = producers, merchants and users of the
 commodity (hedgers). Managed Money = hedge funds and CTAs (commodity trading advisors). Small Traders = everyone
-too small to report individually.</p>
+too small to report individually. <b>Download PNG</b> saves the chart with its dark background built in: 16:9 = 3840 &times; 2160 pixels, 4:3 = 3840 &times; 2880 pixels, with the commodity, group and dates written on the image.</p>
 <script>
 (function(){
   var cv=document.getElementById('cs-canvas'),ms=document.getElementById('cs-market'),gs=document.getElementById('cs-group'),
@@ -175,44 +178,80 @@ too small to report individually.</p>
   if(!cv)return;
   if(typeof Chart==='undefined'){cv.parentNode.innerHTML='<p class="note">The chart library could not load.</p>';return;}
   var MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-  var TXT='#e6eefc',GRID='rgba(42,93,176,.35)',PRICE='#ff3b3b',
+  var BG='#0d0f14',TXT='#e6eefc',GRID='rgba(42,93,176,.35)',PRICE='#ff3b3b',REF='rgba(150,165,190,.6)',
       GC={commercials:'#ffffff',managed_money:'#ff9f1c',small_traders:'#ffd700'};
   var D=null,M={},chart=null;
+  // paints a solid dark background into the chart image itself (no see-through areas when copied or saved)
+  var BGP={id:'csbg',beforeDraw:function(c){var x=c.ctx;x.save();x.globalCompositeOperation='destination-over';
+    x.fillStyle=BG;x.fillRect(0,0,c.width,c.height);x.restore();}};
   function flat(n,v){var a=[];for(var k=0;k<n;k++)a.push(v);return a;}
-  function ref(n,v){return {label:String(v),ref:true,data:flat(n,v),yAxisID:'y1',borderColor:'rgba(150,165,190,.6)',
-    borderDash:[6,5],borderWidth:1.2,pointRadius:0,pointHoverRadius:0,fill:false};}
-  function sets(){
+  function fmt(d){return MO[+d.slice(5,7)-1]+' '+(+d.slice(8,10))+', '+d.slice(0,4);}
+  // S = size set: on screen (big=false) or download image (big=true, sized for a 1920-wide frame, drawn at 2x)
+  function sizes(big){return big?{line:4.2,pt:3.5,ref:3,grid:1.4,tick:19,axis:21,legend:19,title:28,sub:17,pad:24}
+                                :{line:3.5,pt:2.5,ref:1.2,grid:1,tick:12,axis:12,legend:13,title:0,sub:0,pad:0};}
+  function sets(S){
     var m=M[ms.value],g=gs.value,gl=gs.options[gs.selectedIndex].text,n=m.dates.length;
+    function ref(v){return {label:String(v),ref:true,data:flat(n,v),yAxisID:'y1',borderColor:REF,
+      borderDash:[6,5],borderWidth:S.ref,pointRadius:0,pointHoverRadius:0,fill:false};}
     return {labels:m.dates,datasets:[
       {label:m.label+' price ('+m.ticker+')',nm:m.label+' price',data:m.price,yAxisID:'y',borderColor:PRICE,
-       backgroundColor:PRICE,fill:false,borderWidth:3.5,pointRadius:0,pointHoverRadius:5,tension:0},
+       backgroundColor:PRICE,fill:false,borderWidth:S.line,pointRadius:0,pointHoverRadius:5,tension:0},
       {label:gl+' COT Index (3Y normalized)',nm:gl+' COT Index',data:m.groups[g],yAxisID:'y1',borderColor:GC[g],
-       backgroundColor:GC[g],fill:false,borderWidth:3.5,pointRadius:2.5,pointHoverRadius:6,spanGaps:true,tension:0},
-      ref(n,80),ref(n,50),ref(n,20)]};
+       backgroundColor:GC[g],fill:false,borderWidth:S.line,pointRadius:S.pt,pointHoverRadius:6,spanGaps:true,tension:0},
+      ref(80),ref(50),ref(20)]};
   }
-  function draw(){
-    var m=M[ms.value],d=sets();
-    src.textContent='Price: '+m.ticker+' weekly close · COT: CFTC Disaggregated report, futures only, weekly · '+
-      m.dates[0]+' to '+m.dates[m.dates.length-1];
-    if(chart){chart.data.labels=d.labels;chart.data.datasets=d.datasets;
-      chart.options.scales.y.title.text=m.label+' price ('+m.ticker+')';chart.update();return;}
-    chart=new Chart(cv,{type:'line',data:d,options:{
-      responsive:true,maintainAspectRatio:false,animation:false,interaction:{mode:'index',intersect:false},
+  function opts(S,big){
+    var m=M[ms.value],gl=gs.options[gs.selectedIndex].text;
+    return {responsive:!big,maintainAspectRatio:false,animation:false,devicePixelRatio:big?2:undefined,
+      interaction:{mode:'index',intersect:false},layout:{padding:S.pad},
       plugins:{
-        legend:{labels:{color:TXT,font:{size:13},filter:function(it,cd){return !cd.datasets[it.datasetIndex].ref;}}},
-        tooltip:{filter:function(i){return !i.dataset.ref&&i.raw!==null&&i.raw!==undefined;},
+        title:{display:big,text:m.label.toUpperCase()+'  |  '+gl+' COT Index vs Price',color:TXT,
+          font:{size:S.title,weight:'bold'},padding:{bottom:6}},
+        subtitle:{display:big,text:fmt(m.dates[0])+' - '+fmt(m.dates[m.dates.length-1])+
+          '  ·  Source: CFTC Disaggregated COT (futures only), Yahoo Finance ('+m.ticker+' weekly close)  ·  justthedata.net',
+          color:'#9fb0c8',font:{size:S.sub},padding:{bottom:14}},
+        legend:{labels:{color:TXT,font:{size:S.legend},boxWidth:big?36:40,
+          filter:function(it,cd){return !cd.datasets[it.datasetIndex].ref;}}},
+        tooltip:{enabled:!big,filter:function(i){return !i.dataset.ref&&i.raw!==null&&i.raw!==undefined;},
           callbacks:{label:function(c){
             if(c.dataset.yAxisID==='y')return ' '+c.dataset.nm+': '+c.raw;
             return ' '+c.dataset.nm+': '+c.raw.toFixed(0);}}}},
       scales:{
-        x:{ticks:{color:TXT,maxTicksLimit:12,autoSkip:true,maxRotation:0,
+        x:{ticks:{color:TXT,font:{size:S.tick},maxTicksLimit:12,autoSkip:true,maxRotation:0,
              callback:function(v){var l=this.getLabelForValue(v);return MO[+l.slice(5,7)-1]+' '+l.slice(0,4);}},
-           grid:{color:GRID}},
-        y:{position:'left',grace:'5%',title:{display:true,text:m.label+' price ('+m.ticker+')',color:PRICE},
-           ticks:{color:PRICE},grid:{color:GRID}},
-        y1:{position:'right',min:0,max:100,title:{display:true,text:'COT Index (0-100, 3-year normalized)',color:TXT},
-           ticks:{color:TXT,stepSize:10},grid:{drawOnChartArea:false}}}}});
+           grid:{color:GRID,lineWidth:S.grid}},
+        y:{position:'left',grace:'5%',title:{display:true,text:m.label+' price ('+m.ticker+')',color:PRICE,
+             font:{size:S.axis,weight:big?'bold':'normal'}},
+           ticks:{color:PRICE,font:{size:S.tick}},grid:{color:GRID,lineWidth:S.grid}},
+        y1:{position:'right',min:0,max:100,title:{display:true,text:'COT Index (0-100, 3-year normalized)',color:TXT,
+             font:{size:S.axis,weight:big?'bold':'normal'}},
+           ticks:{color:TXT,stepSize:10,font:{size:S.tick}},grid:{drawOnChartArea:false}}}};
   }
+  function draw(){
+    var m=M[ms.value],S=sizes(false),d=sets(S);
+    src.textContent='Price: '+m.ticker+' weekly close · COT: CFTC Disaggregated report, futures only, weekly · '+
+      m.dates[0]+' to '+m.dates[m.dates.length-1];
+    if(chart){chart.data=d;chart.options=opts(S,false);chart.update();return;}
+    chart=new Chart(cv,{type:'line',data:d,options:opts(S,false),plugins:[BGP]});
+  }
+  // Download PNG: draws a separate copy of the chart at a fixed size (1920 wide x 1080 or 1440 tall, at 2x pixel
+  // density = 3840 x 2160 or 3840 x 2880) with larger text and lines and the dark background, then saves it.
+  function download(w,h){
+    if(!D)return;
+    var box=document.createElement('div');
+    box.style.cssText='position:fixed;left:-20000px;top:0;width:'+w+'px;height:'+h+'px;';
+    var c=document.createElement('canvas');c.width=w;c.height=h;c.style.width=w+'px';c.style.height=h+'px';
+    box.appendChild(c);document.body.appendChild(box);
+    var S=sizes(true),ch=new Chart(c,{type:'line',data:sets(S),options:opts(S,true),plugins:[BGP]});
+    var m=M[ms.value],name=(m.key+'_'+gs.value+'_cot_'+(h/w>0.6?'4x3':'16x9')+'.png');
+    c.toBlob(function(b){
+      var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();
+      setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();ch.destroy();box.remove();},1000);
+    },'image/png');
+  }
+  var dl=document.querySelectorAll('button.cs-dl');
+  for(var k=0;k<dl.length;k++)(function(b){b.addEventListener('click',function(){
+    download(+b.getAttribute('data-w'),+b.getAttribute('data-h'));});})(dl[k]);
   fetch('../cot-commodity-selector/data.json?v='+Date.now(),{cache:'no-store'})
     .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
     .then(function(j){
