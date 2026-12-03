@@ -76,7 +76,7 @@ details.sig summary:hover{color:var(--green)}
 </style></head>
 <body><div class="wrap">
 <h1>Metrics</h1>
-<div class="sub">Private. Built Dec 02, 2026 04:52 PM ET</div>
+<div class="sub">Private. Built Dec 02, 2026 07:07 PM ET</div>
 <div class="btns"><button class="btn" type="button" aria-selected="false">Managed Money Correlations</button>
 <button class="btn" type="button" aria-selected="false">SPY Reversal Study</button>
 <button class="btn" type="button" aria-selected="false">ETF Reversal Study</button>
@@ -104,9 +104,9 @@ details.sig summary:hover{color:var(--green)}
 <p class="note">Threshold = minimum average of the 13W, 26W and 52W correlation between price and net managed money at entry. Each threshold is its own independent backtest, so do not add results across thresholds. Net P/L = sum of trade returns (%) for trades exiting that year. Continuous futures, no fees, slippage or roll costs. Few trades per row means weak statistics.</p></section>
 <section hidden><h2>SPY Reversal Study</h2><div class="sum"><span>SPY &middot; 1993 through 2026-11-10</span><span>90 SMA regime</span><span>touch within 21 calendar days</span><span>short strike = 0.674 x VIX-implied 45 DTE move (~25 delta)</span></div>
 
-<a href="spy_reversal_study.png?v=1796248342"><img class="chart" src="spy_reversal_study.png?v=1796248342" alt="SPY reversal study chart"></a>
+<a href="spy_reversal_study.png?v=1796256422"><img class="chart" src="spy_reversal_study.png?v=1796256422" alt="SPY reversal study chart"></a>
 <div class="cols"><div><h3>BUY setups: above 90 SMA, week down (put credit spreads)</h3><div class="tw"><table><thead><tr><th>Entry bin</th><th>n</th><th>Reverses 1.0%</th><th>Reverses 1.5%</th><th>Reverses 2.0%</th><th>Short strike touched (0.674 SD)</th><th>Avg strike distance</th></tr></thead><tbody><tr><td class="mk">1.0-1.5%</td><td>234</td><td>85.9%</td><td>77.3%</td><td>63.2%</td><td>14.5%</td><td>4.53%</td></tr><tr><td class="mk">1.5-2.0%</td><td>156</td><td>86.5%</td><td>77.6%</td><td>69.2%</td><td>18.6%</td><td>4.97%</td></tr><tr><td class="mk">2.0%+</td><td>128</td><td>86.7%</td><td>79.7%</td><td>76.6%</td><td>14.8%</td><td>5.53%</td></tr></tbody></table></div></div><div><h3>SELL setups: below 90 SMA, week up (call credit spreads)</h3><div class="tw"><table><thead><tr><th>Entry bin</th><th>n</th><th>Reverses 1.0%</th><th>Reverses 1.5%</th><th>Reverses 2.0%</th><th>Short strike touched (0.674 SD)</th><th>Avg strike distance</th></tr></thead><tbody><tr><td class="mk">1.0-1.5%</td><td>107</td><td>78.5%</td><td>73.8%</td><td>68.2%</td><td>17.8%</td><td>5.86%</td></tr><tr><td class="mk">1.5-2.0%</td><td>97</td><td>74.2%</td><td>69.1%</td><td>65.0%</td><td>19.6%</td><td>5.76%</td></tr><tr><td class="mk">2.0%+</td><td>135</td><td>73.3%</td><td>67.4%</td><td>63.0%</td><td>15.6%</td><td>6.81%</td></tr></tbody></table></div></div></div>
-<a href="spy_reversal_vix.png?v=1796248342"><img class="chart" src="spy_reversal_vix.png?v=1796248342" alt="SPY weekly move bins by VIX regime"></a>
+<a href="spy_reversal_vix.png?v=1796256422"><img class="chart" src="spy_reversal_vix.png?v=1796256422" alt="SPY weekly move bins by VIX regime"></a>
 
 <p class="note">Weekly move = week-to-date % change at the daily close vs the prior Friday close. Entry = first close in a week that lands in a bin (one entry per bin per week). Reverses X% = the daily high (buy) or low (sell) reached X% back from the entry price within 21 calendar days. Short strike touched = price reached the estimated 25 delta short strike against the trade in the same window. Touches, not closes.</p></section>
 <section hidden><h2>ETF Reversal Study</h2><div class="sum"><span>40 ETFs &middot; full history through 2026-11-10</span><span>90 SMA regime</span><span>σ = 52-week std of weekly % changes</span><span>touch within 21 trading days</span></div>
@@ -160,9 +160,9 @@ details.sig summary:hover{color:var(--green)}
 <label>Commodity <select class="pick" id="cs-market"></select></label>
 <label>Trading group <select class="pick" id="cs-group"></select></label></div>
 <div class="cc-box"><canvas id="cs-canvas"></canvas></div>
-<p class="note"><b>Chart.</b> Blue line (left axis) = the selected commodity's futures price, weekly close
+<p class="note"><b>Chart.</b> Red line (left axis) = the selected commodity's futures price, weekly close
 (Yahoo Finance, same prices as the COT Market Line Charts). Colored line (right axis) = the selected trading
-group's COT Index: its net position (long contracts minus short contracts) from the CFTC Disaggregated
+group's COT Index (Commercials = white, Managed Money = orange, Small Traders = yellow): its net position (long contracts minus short contracts) from the CFTC Disaggregated
 Commitments of Traders report, futures only, placed between its lowest (0) and highest (100) level of the prior
 156 weeks (3 years). Dashed lines = 80, 50 and 20. Same 156 weeks and same numbers as the
 <a href="../cot-line-charts/">COT Market Line Charts</a>. Commercials = producers, merchants and users of the
@@ -175,19 +175,19 @@ too small to report individually.</p>
   if(!cv)return;
   if(typeof Chart==='undefined'){cv.parentNode.innerHTML='<p class="note">The chart library could not load.</p>';return;}
   var MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-  var TXT='#e6eefc',GRID='rgba(42,93,176,.35)',PRICE='#4da3ff',
-      GC={commercials:'#00ff99',managed_money:'#ff3131',small_traders:'#ffd700'};
+  var TXT='#e6eefc',GRID='rgba(42,93,176,.35)',PRICE='#ff3b3b',
+      GC={commercials:'#ffffff',managed_money:'#ff9f1c',small_traders:'#ffd700'};
   var D=null,M={},chart=null;
   function flat(n,v){var a=[];for(var k=0;k<n;k++)a.push(v);return a;}
-  function ref(n,v){return {label:String(v),ref:true,data:flat(n,v),yAxisID:'y1',borderColor:'rgba(230,238,252,.55)',
+  function ref(n,v){return {label:String(v),ref:true,data:flat(n,v),yAxisID:'y1',borderColor:'rgba(150,165,190,.6)',
     borderDash:[6,5],borderWidth:1.2,pointRadius:0,pointHoverRadius:0,fill:false};}
   function sets(){
     var m=M[ms.value],g=gs.value,gl=gs.options[gs.selectedIndex].text,n=m.dates.length;
     return {labels:m.dates,datasets:[
       {label:m.label+' price ('+m.ticker+')',nm:m.label+' price',data:m.price,yAxisID:'y',borderColor:PRICE,
-       backgroundColor:PRICE,fill:false,borderWidth:2.5,pointRadius:0,pointHoverRadius:4,tension:0},
+       backgroundColor:PRICE,fill:false,borderWidth:3.5,pointRadius:0,pointHoverRadius:5,tension:0},
       {label:gl+' COT Index (3Y normalized)',nm:gl+' COT Index',data:m.groups[g],yAxisID:'y1',borderColor:GC[g],
-       backgroundColor:GC[g],fill:false,borderWidth:2.5,pointRadius:2,pointHoverRadius:5,spanGaps:true,tension:0},
+       backgroundColor:GC[g],fill:false,borderWidth:3.5,pointRadius:2.5,pointHoverRadius:6,spanGaps:true,tension:0},
       ref(n,80),ref(n,50),ref(n,20)]};
   }
   function draw(){
