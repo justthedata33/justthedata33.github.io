@@ -834,12 +834,15 @@
     },
     "locked_at": "2026-11-29T20:15:13.767852-05:00",
     "trade": {
-     "state": "Open",
+     "state": "Closed",
      "side": "BUY",
      "entry": 1.299414669949701,
      "entry_time": "2026-12-02T21:00:00-05:00",
      "target": 1.3045004186426057,
-     "stop": 1.2892431725638918
+     "stop": 1.2892431725638918,
+     "exit": 1.2987350225448608,
+     "exit_time": "2026-12-04T16:00:00-05:00",
+     "how": "Time exit"
     }
    },
    "AUDUSD": {
@@ -856,12 +859,15 @@
     },
     "locked_at": "2026-11-29T20:15:13.767852-05:00",
     "trade": {
-     "state": "Open",
+     "state": "Closed",
      "side": "BUY",
      "entry": 0.6582140564634542,
      "entry_time": "2026-12-04T02:00:00-05:00",
      "target": 0.6615538418151011,
-     "stop": 0.6515344857601604
+     "stop": 0.6515344857601604,
+     "exit": 0.6585879921913147,
+     "exit_time": "2026-12-04T16:00:00-05:00",
+     "how": "Time exit"
     }
    },
    "NZDUSD": {
@@ -952,7 +958,9 @@
      "stop_lo": 1.401695305909229
     },
     "locked_at": "2026-11-29T20:15:13.767852-05:00",
-    "trade": null
+    "trade": {
+     "state": "No trade"
+    }
    },
    "EURJPY": {
     "levels": {
@@ -967,7 +975,9 @@
      "stop_lo": 171.29346976555624
     },
     "locked_at": "2026-11-29T20:15:13.767852-05:00",
-    "trade": null
+    "trade": {
+     "state": "No trade"
+    }
    },
    "GBPJPY": {
     "levels": {
@@ -982,7 +992,9 @@
      "stop_lo": 205.03369402968104
     },
     "locked_at": "2026-11-29T20:15:13.767852-05:00",
-    "trade": null
+    "trade": {
+     "state": "No trade"
+    }
    },
    "AUDJPY": {
     "levels": {
@@ -997,7 +1009,9 @@
      "stop_lo": 103.71782545561872
     },
     "locked_at": "2026-11-29T20:15:13.767852-05:00",
-    "trade": null
+    "trade": {
+     "state": "No trade"
+    }
    },
    "NZDJPY": {
     "levels": {
@@ -1012,7 +1026,9 @@
      "stop_lo": 85.09761433392113
     },
     "locked_at": "2026-11-29T20:15:13.767852-05:00",
-    "trade": null
+    "trade": {
+     "state": "No trade"
+    }
    },
    "CADJPY": {
     "levels": {
