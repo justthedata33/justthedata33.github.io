@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Just the Data | Research Commercial Lurches</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0e1116;color:#e6eefc;font-family:"Space Grotesk",system-ui,sans-serif;padding:28px 20px 60px}
+.wrap{max-width:1100px;margin:0 auto}
+h1{font-size:26px;margin:0 0 4px}
+h2{font-size:20px;margin:34px 0 8px}
+.sub{color:#8fa89a;font-family:"JetBrains Mono",monospace;font-size:12px;margin-bottom:18px}
+p,li{color:#b7c8bd;font-size:14px;line-height:1.5;max-width:1100px}
+p{margin:0 0 12px}
+a{color:#87CEFA}
+table{border-collapse:collapse;font-family:"JetBrains Mono",monospace;font-size:13px;margin:8px 0 14px}
+th,td{border:1px solid #2a3340;padding:8px 14px;text-align:center}
+th{color:#8fa89a;font-weight:600;background:#141922}
+td{color:#e6eefc}
+td.best{outline:2px solid #19f58c;outline-offset:-2px;background:#12241b}
+.pos{color:#19f58c} .neg{color:#f05a5a}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:18px}
+.card{border:1px solid #2a5db0;border-radius:6px;padding:16px 18px;background:#11161e}
+.card h2{margin-top:0}
+.tag{display:inline-block;font-family:"JetBrains Mono",monospace;font-size:12px;padding:2px 8px;border-radius:4px;margin-bottom:10px}
+.go{background:#12241b;color:#19f58c;border:1px solid #19f58c} .no{background:#241212;color:#f05a5a;border:1px solid #f05a5a}
+footer{color:#6b7078;font-size:12px;margin-top:24px}
+</style></head>
+<body><div class="wrap">
+<p><a href="../metrics/">&larr; Back to Metrics</a></p>
+<h1>Research: Commercial Lurches</h1>
+<div class="sub">Private. Static research page, not refreshed automatically. 26 commodity markets, CFTC data June 2006 – Dec 08, 2026; signals Jul 2009 – Nov 2026.</div>
+<p><b>Lurch:</b> the Commercial Index (Producer/Merchant net position scaled 0–100 over 156 weeks) moves 40+ points in 6 weeks.
+<b>Rare:</b> no lurch in that market in the prior 104 weeks (2 years).
+<b>Breakout:</b> in the lurch week, price makes a new 4-week high (if it rose into the lurch) or new 4-week low (if it fell).
+<b>SD:</b> one standard deviation of the market's weekly % price change over the prior 52 weeks.
+Entry at the Friday close of the week after the lurch; stop and target in SD; exit after 13 weeks if neither is hit.
+Each cell: <b>win rate</b> and <span class="pos">average return</span> per trade.</p>
+<div class="cards">
+<div class="card"><span class="tag go">WORKS</span>
+<h2>Rare lurch + breakout → trade continuation</h2>
+<p>51 trades. Trade in the direction of the breakout.</p>
+<table><tr><th>Stop \ Target</th><th>0.5 SD</th><th>1.0 SD</th><th>1.5 SD</th><th>2.0 SD</th></tr><tr><th>0.5 SD</th><td><b>55%</b><br><span class="pos">+0.20%</span></td><td><b>49%</b><br><span class="pos">+0.86%</span></td><td><b>39%</b><br><span class="pos">+1.23%</span></td><td><b>35%</b><br><span class="pos">+1.44%</span></td></tr><tr><th>1.0 SD</th><td><b>74%</b><br><span class="pos">+0.55%</span></td><td><b>67%</b><br><span class="pos">+1.53%</span></td><td><b>57%</b><br><span class="pos">+2.11%</span></td><td><b>47%</b><br><span class="pos">+1.77%</span></td></tr><tr><th>1.5 SD</th><td><b>88%</b><br><span class="pos">+1.22%</span></td><td><b>80%</b><br><span class="pos">+2.37%</span></td><td><b>67%</b><br><span class="pos">+2.46%</span></td><td><b>59%</b><br><span class="pos">+2.65%</span></td></tr><tr><th>2.0 SD</th><td><b>92%</b><br><span class="pos">+1.28%</span></td><td class="best"><b>84%</b><br><span class="pos">+2.33%</span></td><td><b>72%</b><br><span class="pos">+2.35%</span></td><td><b>65%</b><br><span class="pos">+2.52%</span></td></tr></table>
+<table class="split"><tr><th>2.0 SD stop / 1.0 SD target</th><th>Trades</th><th>Win</th><th>Avg</th></tr><tr><td>2009–2018</td><td>31</td><td>84%</td><td>+2.03%</td></tr><tr><td>2019–2026</td><td>20</td><td>85%</td><td>+2.78%</td></tr></table>
+</div>
+<div class="card"><span class="tag no">DOES NOT WORK</span>
+<h2>Lurch within 2 years, no breakout → trade reversal</h2>
+<p>117 trades. Trade against the price move into the lurch.</p>
+<table><tr><th>Stop \ Target</th><th>0.5 SD</th><th>1.0 SD</th><th>1.5 SD</th><th>2.0 SD</th></tr><tr><th>0.5 SD</th><td><b>38%</b><br><span class="neg">-0.43%</span></td><td><b>26%</b><br><span class="neg">-0.22%</span></td><td><b>22%</b><br><span>0.00%</span></td><td><b>20%</b><br><span class="pos">+0.12%</span></td></tr><tr><th>1.0 SD</th><td><b>62%</b><br><span class="neg">-0.11%</span></td><td><b>45%</b><br><span class="neg">-0.10%</span></td><td><b>39%</b><br><span class="pos">+0.28%</span></td><td><b>36%</b><br><span class="pos">+0.65%</span></td></tr><tr><th>1.5 SD</th><td><b>69%</b><br><span class="neg">-0.24%</span></td><td><b>54%</b><br><span class="neg">-0.21%</span></td><td><b>48%</b><br><span class="pos">+0.21%</span></td><td><b>44%</b><br><span class="pos">+0.68%</span></td></tr><tr><th>2.0 SD</th><td><b>75%</b><br><span class="neg">-0.29%</span></td><td class="best"><b>62%</b><br><span class="neg">-0.14%</span></td><td><b>55%</b><br><span class="pos">+0.21%</span></td><td><b>50%</b><br><span class="pos">+0.57%</span></td></tr></table>
+<table class="split"><tr><th>2.0 SD stop / 1.0 SD target</th><th>Trades</th><th>Win</th><th>Avg</th></tr><tr><td>2009–2018</td><td>60</td><td>55%</td><td>-0.90%</td></tr><tr><td>2019–2026</td><td>57</td><td>68%</td><td>+0.66%</td></tr></table>
+</div>
+</div>
+<footer>Just the Data. Research only, not trading advice. Prices: Yahoo Finance continuous futures.</footer>
+</div></body></html>
