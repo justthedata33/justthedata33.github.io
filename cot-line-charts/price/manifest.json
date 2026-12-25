@@ -1,6 +1,6 @@
 {
- "built": "December 25, 2026 03:46 PM ET",
- "version": 1798231602,
+ "built": "December 25, 2026 05:11 PM ET",
+ "version": 1798236695,
  "charts": [
   {
    "label": "CRUDE OIL",
@@ -77,7 +77,7 @@
   {
    "label": "COCOA",
    "slug": "cocoa",
-   "ticker": "CC=F",
+   "ticker": "CJ=F",
    "report": "Dec 16, 2026"
   },
   {
