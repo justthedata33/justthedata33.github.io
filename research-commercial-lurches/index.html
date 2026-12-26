@@ -17,51 +17,68 @@ table{border-collapse:collapse;font-family:"JetBrains Mono",monospace;font-size:
 th,td{border:1px solid #2a3340;padding:8px 14px;text-align:center}
 th{color:#8fa89a;font-weight:600;background:#141922}
 td{color:#e6eefc}
-td.best{outline:2px solid #19f58c;outline-offset:-2px;background:#12241b}
+td.sig{outline:2px solid #19f58c;outline-offset:-2px;background:#12241b}
+td.sigloss{outline:2px solid #f05a5a;outline-offset:-2px;background:#241212}
+td small{color:#8fa89a}
 .pos{color:#19f58c} .neg{color:#f05a5a}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:18px}
 .card{border:1px solid #2a5db0;border-radius:6px;padding:16px 18px;background:#11161e}
 .card h2{margin-top:0}
-.tag{display:inline-block;font-family:"JetBrains Mono",monospace;font-size:12px;padding:2px 8px;border-radius:4px;margin-bottom:10px}
-.go{background:#12241b;color:#19f58c;border:1px solid #19f58c} .no{background:#241212;color:#f05a5a;border:1px solid #f05a5a}
 footer{color:#6b7078;font-size:12px;margin-top:24px}
 </style></head>
 <body><div class="wrap">
 <p><a href="../metrics/">&larr; Back to Metrics</a></p>
 <h1>Research: Commercial Lurches</h1>
-<div class="sub">Private. Refreshed by hand only. Latest CFTC report: Dec 16, 2026. Last refreshed: Dec 26, 2026. 25 commodity markets (no cocoa), 395 lurches, signals Jul 2009 – Nov 2026.</div>
-<p><b>Lurch:</b> the Commercial Index (Producer/Merchant net position scaled 0–100 over 156 weeks) moves 40+ points in 6 weeks.
-<b>Rare:</b> no lurch in that market in the prior 104 weeks (2 years).
-<b>Breakout:</b> in the lurch week, price makes a new 4-week high (if it rose into the lurch) or new 4-week low (if it fell).
-<b>SD:</b> one standard deviation of the market's weekly % price change over the prior 52 weeks.
-Entry at the Friday close of the week after the lurch; stop and target in SD; exit after 13 weeks if neither is hit.
-Only the first week of each lurch counts. Each cell: <b>win rate</b> and <span class="pos">average return</span> per trade.</p>
-<h2>Study 1: weekly highs and lows</h2>
-<p>Breakouts are judged on the week's high or low, and trades exit exactly at the stop or target.</p>
+<div class="sub">Private. Refreshed by hand only. Latest CFTC report: Dec 16, 2026. Last refreshed: Dec 26, 2026. 25 commodity markets, 395 lurches, Jul 2009 – Nov 2026.</div>
+<p><b>Lurch:</b> the Commercial Index (the net position of commodity producers and merchants, scaled 0–100 over 156 weeks) moves 40+ points in 6 weeks. Only the first week of each lurch counts.
+<b>Rare:</b> no other lurch in that market in the prior 2 years.
+<b>Breakout:</b> in the lurch week, price goes above its high of the prior 4 weeks (if price was rising) or below its low of the prior 4 weeks (if price was falling).
+<b>Continuation:</b> trade in the direction price was already moving.
+<b>Reversal:</b> trade the opposite way.</p>
+<p><b>SD (standard deviation):</b> the size of a typical week's price move in that market, measured over the prior 52 weeks.
+<b>Stop:</b> the preset loss where the trade ends. <b>Limit:</b> the preset profit where the trade ends.
+<b>Entry:</b> the Friday close of the week after the lurch. The stop and limit are set at entry and never change. The trade ends at whichever is reached first. If neither is reached in 13 weeks, it ends at that day's closing price.</p>
+<h2>All 72 results: 8 setups, 9 stop and limit pairs each</h2>
+<p>Each cell shows the <b>win rate</b>, the <span class="pos">average return</span> per trade and the number of trades.
+An outline (green for a gain, red for a loss) means the average passed a chance test: if the setup had no real edge, an average this far from zero would show up less than 5% of the time.
+Trades still open are left out, so the number of trades can differ slightly within a box.</p>
 <div class="cards">
-<div class="card"><span class="tag go">WORKS</span>
-<h2>Rare lurch + breakout → trade continuation</h2>
-<p>52 trades. Trade in the direction of the breakout.</p>
-<table><tr><th>Stop \ Target</th><th>0.5 SD</th><th>1.0 SD</th><th>1.5 SD</th><th>2.0 SD</th></tr><tr><th>0.5 SD</th><td><b>62%</b><br><span class="pos">+0.49%</span></td><td><b>54%</b><br><span class="pos">+1.17%</span></td><td><b>44%</b><br><span class="pos">+1.65%</span></td><td><b>38%</b><br><span class="pos">+1.70%</span></td></tr><tr><th>1.0 SD</th><td><b>79%</b><br><span class="pos">+0.85%</span></td><td><b>71%</b><br><span class="pos">+1.93%</span></td><td><b>60%</b><br><span class="pos">+2.41%</span></td><td><b>48%</b><br><span class="pos">+1.84%</span></td></tr><tr><th>1.5 SD</th><td><b>90%</b><br><span class="pos">+1.39%</span></td><td><b>83%</b><br><span class="pos">+2.58%</span></td><td><b>69%</b><br><span class="pos">+2.81%</span></td><td><b>60%</b><br><span class="pos">+2.71%</span></td></tr><tr><th>2.0 SD</th><td><b>94%</b><br><span class="pos">+1.49%</span></td><td class="best"><b>87%</b><br><span class="pos">+2.58%</span></td><td><b>75%</b><br><span class="pos">+2.77%</span></td><td><b>65%</b><br><span class="pos">+2.58%</span></td></tr></table>
-<table class="split"><tr><th>2.0 SD stop / 1.0 SD target</th><th>Trades</th><th>Win</th><th>Avg</th></tr><tr><td>2009–2018</td><td>31</td><td>87%</td><td>+2.45%</td></tr><tr><td>2019–2026</td><td>21</td><td>86%</td><td>+2.77%</td></tr></table>
+<div class="card">
+<h2>Rare + Breakout → Continuation</h2>
+<table><tr><th>Stop \ Limit</th><th>1.0 SD</th><th>1.5 SD</th><th>2.0 SD</th></tr><tr><th>1.0 SD</th><td class="sig"><b>71%</b><br><span class="pos">+1.93%</span><br><small>52 trades</small></td><td class="sig"><b>60%</b><br><span class="pos">+2.41%</span><br><small>52 trades</small></td><td class="sig"><b>48%</b><br><span class="pos">+1.84%</span><br><small>52 trades</small></td></tr><tr><th>1.5 SD</th><td class="sig"><b>83%</b><br><span class="pos">+2.58%</span><br><small>52 trades</small></td><td class="sig"><b>69%</b><br><span class="pos">+2.81%</span><br><small>52 trades</small></td><td class="sig"><b>60%</b><br><span class="pos">+2.71%</span><br><small>52 trades</small></td></tr><tr><th>2.0 SD</th><td class="sig"><b>87%</b><br><span class="pos">+2.58%</span><br><small>52 trades</small></td><td class="sig"><b>75%</b><br><span class="pos">+2.77%</span><br><small>52 trades</small></td><td class="sig"><b>65%</b><br><span class="pos">+2.58%</span><br><small>52 trades</small></td></tr></table>
 </div>
-<div class="card"><span class="tag no">NO RELIABLE EDGE</span>
-<h2>Lurch within 2 years, no breakout → trade reversal</h2>
-<p>116 trades. Trade against the price move into the lurch.</p>
-<table><tr><th>Stop \ Target</th><th>0.5 SD</th><th>1.0 SD</th><th>1.5 SD</th><th>2.0 SD</th></tr><tr><th>0.5 SD</th><td><b>38%</b><br><span class="neg">-0.43%</span></td><td><b>26%</b><br><span class="neg">-0.29%</span></td><td><b>21%</b><br><span class="neg">-0.12%</span></td><td><b>19%</b><br><span class="pos">+0.05%</span></td></tr><tr><th>1.0 SD</th><td><b>62%</b><br><span class="neg">-0.06%</span></td><td><b>45%</b><br><span class="neg">-0.13%</span></td><td><b>38%</b><br><span class="pos">+0.22%</span></td><td><b>35%</b><br><span class="pos">+0.57%</span></td></tr><tr><th>1.5 SD</th><td><b>70%</b><br><span class="neg">-0.17%</span></td><td><b>54%</b><br><span class="neg">-0.17%</span></td><td><b>47%</b><br><span class="pos">+0.20%</span></td><td><b>44%</b><br><span class="pos">+0.66%</span></td></tr><tr><th>2.0 SD</th><td><b>75%</b><br><span class="neg">-0.28%</span></td><td class="best"><b>61%</b><br><span class="neg">-0.18%</span></td><td><b>53%</b><br><span class="pos">+0.09%</span></td><td><b>49%</b><br><span class="pos">+0.43%</span></td></tr></table>
-<table class="split"><tr><th>2.0 SD stop / 1.0 SD target</th><th>Trades</th><th>Win</th><th>Avg</th></tr><tr><td>2009–2018</td><td>60</td><td>57%</td><td>-0.73%</td></tr><tr><td>2019–2026</td><td>56</td><td>66%</td><td>+0.41%</td></tr></table>
+<div class="card">
+<h2>Rare + Breakout → Reversal</h2>
+<table><tr><th>Stop \ Limit</th><th>1.0 SD</th><th>1.5 SD</th><th>2.0 SD</th></tr><tr><th>1.0 SD</th><td class="sigloss"><b>29%</b><br><span class="neg">-1.93%</span><br><small>52 trades</small></td><td class="sigloss"><b>17%</b><br><span class="neg">-2.58%</span><br><small>52 trades</small></td><td class="sigloss"><b>13%</b><br><span class="neg">-2.58%</span><br><small>52 trades</small></td></tr><tr><th>1.5 SD</th><td class="sigloss"><b>40%</b><br><span class="neg">-2.41%</span><br><small>52 trades</small></td><td class="sigloss"><b>31%</b><br><span class="neg">-2.81%</span><br><small>52 trades</small></td><td class="sigloss"><b>25%</b><br><span class="neg">-2.77%</span><br><small>52 trades</small></td></tr><tr><th>2.0 SD</th><td class="sigloss"><b>52%</b><br><span class="neg">-1.84%</span><br><small>52 trades</small></td><td class="sigloss"><b>40%</b><br><span class="neg">-2.71%</span><br><small>52 trades</small></td><td class="sigloss"><b>35%</b><br><span class="neg">-2.58%</span><br><small>52 trades</small></td></tr></table>
+</div>
+<div class="card">
+<h2>Rare + No breakout → Continuation</h2>
+<table><tr><th>Stop \ Limit</th><th>1.0 SD</th><th>1.5 SD</th><th>2.0 SD</th></tr><tr><th>1.0 SD</th><td><b>40%</b><br><span class="neg">-1.68%</span><br><small>20 trades</small></td><td><b>35%</b><br><span class="neg">-1.76%</span><br><small>20 trades</small></td><td><b>35%</b><br><span class="neg">-1.15%</span><br><small>20 trades</small></td></tr><tr><th>1.5 SD</th><td><b>60%</b><br><span class="neg">-1.00%</span><br><small>20 trades</small></td><td><b>55%</b><br><span class="neg">-0.79%</span><br><small>20 trades</small></td><td><b>55%</b><br><span class="pos">+0.01%</span><br><small>20 trades</small></td></tr><tr><th>2.0 SD</th><td><b>65%</b><br><span class="neg">-1.64%</span><br><small>20 trades</small></td><td><b>60%</b><br><span class="neg">-1.53%</span><br><small>20 trades</small></td><td><b>60%</b><br><span class="neg">-0.63%</span><br><small>20 trades</small></td></tr></table>
+</div>
+<div class="card">
+<h2>Rare + No breakout → Reversal</h2>
+<table><tr><th>Stop \ Limit</th><th>1.0 SD</th><th>1.5 SD</th><th>2.0 SD</th></tr><tr><th>1.0 SD</th><td><b>60%</b><br><span class="pos">+1.68%</span><br><small>20 trades</small></td><td><b>40%</b><br><span class="pos">+1.00%</span><br><small>20 trades</small></td><td><b>35%</b><br><span class="pos">+1.64%</span><br><small>20 trades</small></td></tr><tr><th>1.5 SD</th><td><b>65%</b><br><span class="pos">+1.76%</span><br><small>20 trades</small></td><td><b>45%</b><br><span class="pos">+0.79%</span><br><small>20 trades</small></td><td><b>40%</b><br><span class="pos">+1.53%</span><br><small>20 trades</small></td></tr><tr><th>2.0 SD</th><td><b>65%</b><br><span class="pos">+1.15%</span><br><small>20 trades</small></td><td><b>45%</b><br><span class="neg">-0.01%</span><br><small>20 trades</small></td><td><b>40%</b><br><span class="pos">+0.63%</span><br><small>20 trades</small></td></tr></table>
+</div>
+<div class="card">
+<h2>Not rare + Breakout → Continuation</h2>
+<table><tr><th>Stop \ Limit</th><th>1.0 SD</th><th>1.5 SD</th><th>2.0 SD</th></tr><tr><th>1.0 SD</th><td><b>52%</b><br><span class="pos">+0.08%</span><br><small>206 trades</small></td><td><b>42%</b><br><span class="neg">-0.12%</span><br><small>204 trades</small></td><td><b>36%</b><br><span class="neg">-0.13%</span><br><small>204 trades</small></td></tr><tr><th>1.5 SD</th><td><b>56%</b><br><span class="neg">-0.42%</span><br><small>206 trades</small></td><td><b>45%</b><br><span class="neg">-0.81%</span><br><small>204 trades</small></td><td><b>40%</b><br><span class="neg">-0.88%</span><br><small>204 trades</small></td></tr><tr><th>2.0 SD</th><td><b>64%</b><br><span class="neg">-0.30%</span><br><small>206 trades</small></td><td><b>54%</b><br><span class="neg">-0.62%</span><br><small>204 trades</small></td><td><b>49%</b><br><span class="neg">-0.73%</span><br><small>204 trades</small></td></tr></table>
+</div>
+<div class="card">
+<h2>Not rare + Breakout → Reversal</h2>
+<table><tr><th>Stop \ Limit</th><th>1.0 SD</th><th>1.5 SD</th><th>2.0 SD</th></tr><tr><th>1.0 SD</th><td><b>47%</b><br><span class="neg">-0.16%</span><br><small>206 trades</small></td><td><b>43%</b><br><span class="pos">+0.36%</span><br><small>206 trades</small></td><td><b>35%</b><br><span class="pos">+0.23%</span><br><small>206 trades</small></td></tr><tr><th>1.5 SD</th><td><b>58%</b><br><span class="pos">+0.07%</span><br><small>204 trades</small></td><td><b>54%</b><br><span class="pos">+0.75%</span><br><small>204 trades</small></td><td><b>46%</b><br><span class="pos">+0.55%</span><br><small>204 trades</small></td></tr><tr><th>2.0 SD</th><td><b>64%</b><br><span class="pos">+0.13%</span><br><small>204 trades</small></td><td><b>60%</b><br><span class="pos">+0.88%</span><br><small>204 trades</small></td><td><b>51%</b><br><span class="pos">+0.73%</span><br><small>204 trades</small></td></tr></table>
+</div>
+<div class="card">
+<h2>Not rare + No breakout → Continuation</h2>
+<table><tr><th>Stop \ Limit</th><th>1.0 SD</th><th>1.5 SD</th><th>2.0 SD</th></tr><tr><th>1.0 SD</th><td><b>53%</b><br><span class="pos">+0.04%</span><br><small>117 trades</small></td><td><b>45%</b><br><span class="pos">+0.11%</span><br><small>116 trades</small></td><td><b>39%</b><br><span class="pos">+0.18%</span><br><small>116 trades</small></td></tr><tr><th>1.5 SD</th><td><b>62%</b><br><span class="neg">-0.22%</span><br><small>117 trades</small></td><td><b>53%</b><br><span class="neg">-0.20%</span><br><small>116 trades</small></td><td><b>47%</b><br><span class="neg">-0.09%</span><br><small>116 trades</small></td></tr><tr><th>2.0 SD</th><td><b>65%</b><br><span class="neg">-0.57%</span><br><small>117 trades</small></td><td><b>56%</b><br><span class="neg">-0.66%</span><br><small>116 trades</small></td><td><b>51%</b><br><span class="neg">-0.43%</span><br><small>116 trades</small></td></tr></table>
+</div>
+<div class="card">
+<h2>Not rare + No breakout → Reversal</h2>
+<table><tr><th>Stop \ Limit</th><th>1.0 SD</th><th>1.5 SD</th><th>2.0 SD</th></tr><tr><th>1.0 SD</th><td><b>47%</b><br><span class="neg">-0.04%</span><br><small>117 trades</small></td><td><b>38%</b><br><span class="pos">+0.22%</span><br><small>117 trades</small></td><td><b>35%</b><br><span class="pos">+0.57%</span><br><small>117 trades</small></td></tr><tr><th>1.5 SD</th><td><b>55%</b><br><span class="neg">-0.11%</span><br><small>116 trades</small></td><td><b>47%</b><br><span class="pos">+0.20%</span><br><small>116 trades</small></td><td><b>44%</b><br><span class="pos">+0.66%</span><br><small>116 trades</small></td></tr><tr><th>2.0 SD</th><td><b>61%</b><br><span class="neg">-0.18%</span><br><small>116 trades</small></td><td><b>53%</b><br><span class="pos">+0.09%</span><br><small>116 trades</small></td><td><b>49%</b><br><span class="pos">+0.43%</span><br><small>116 trades</small></td></tr></table>
 </div>
 </div>
-<h2>Study 2: Rarity vs Breakout: which factor matters?</h2>
-<p>Each lurch is placed in one of four groups and traded both ways.
-<b>With price:</b> trade in the direction price moved over the 6 lurch weeks. <b>Against price:</b> trade the opposite way.
-All results use a 2.0 SD stop / 1.0 SD target. 393 of the 395 lurches have a finished trade with price; the other 2 are left out until they finish.</p>
-<p>This study uses Friday closing prices for breakouts and exits. That is why it has 42 Rare + Breakout trades averaging +4.69%, compared with 52 trades averaging +2.58% in Study 1. The two results should not be compared directly.</p>
-<table><tr><th>Group</th><th>Trades</th><th>With price<br>Win</th><th>With price<br>Avg</th><th>Against price<br>Win</th><th>Against price<br>Avg</th></tr><tr><td style="text-align:left">Rare + Breakout</td><td>42</td><td>79%</td><td class="pos">+4.69%</td><td>45%</td><td class="neg">-2.71%</td></tr><tr><td style="text-align:left">Rare + No breakout</td><td>30</td><td>67%</td><td class="neg">-0.71%</td><td>63%</td><td class="pos">+1.12%</td></tr><tr><td style="text-align:left">Not rare + Breakout</td><td>167</td><td>61%</td><td class="neg">-0.33%</td><td>64%</td><td class="pos">+0.90%</td></tr><tr><td style="text-align:left">Not rare + No breakout</td><td>154</td><td>60%</td><td class="neg">-0.61%</td><td>61%</td><td class="pos">+0.38%</td></tr></table>
-<h2>Each factor on its own</h2>
-<table><tr><th>Group</th><th>Trades</th><th>With price<br>Win</th><th>With price<br>Avg</th><th>Against price<br>Win</th><th>Against price<br>Avg</th></tr><tr><td style="text-align:left">All Rare (breakout or not)</td><td>72</td><td>74%</td><td class="pos">+2.44%</td><td>53%</td><td class="neg">-1.11%</td></tr><tr><td style="text-align:left">All Not rare (breakout or not)</td><td>321</td><td>60%</td><td class="neg">-0.46%</td><td>62%</td><td class="pos">+0.65%</td></tr><tr><td style="text-align:left">All Breakout (rare or not)</td><td>209</td><td>65%</td><td class="pos">+0.68%</td><td>60%</td><td class="pos">+0.17%</td></tr><tr><td style="text-align:left">All No breakout (rare or not)</td><td>184</td><td>61%</td><td class="neg">-0.62%</td><td>61%</td><td class="pos">+0.50%</td></tr></table>
-<p><b>Result:</b> of the four groups, only Rare + Breakout, traded with price, passes the usual 5% test for a real effect. Rare lurches without a breakout averaged -0.71%, and breakouts that are not rare averaged -0.33%. The "All Rare" and "All Breakout" averages in the second table both include the Rare + Breakout trades.</p>
-<p><b>Could it be chance?</b> If Rare + Breakout had no real edge, an average return this far from zero would show up by chance about 1 time in 1,000 (p = 0.001). For the other three groups, averages like theirs would show up by chance 37% to 73% of the time, so they can't be told apart from no edge at all.</p>
-<p>The stop is twice as far away as the target, so even groups with no edge win about 60% of the time. Average return is the better comparison.</p>
-<footer>Just the Data. Research only, not trading advice. Data: CFTC Commitments of Traders. Prices: Yahoo Finance continuous futures.</footer>
+<h2>What passed the chance test</h2>
+<ul><li><b>Rare + Breakout → Continuation:</b> 9 of 9 pairs made money on average and passed the test.</li><li><b>Rare + Breakout → Reversal:</b> 9 of 9 pairs lost money on average and passed the test.</li></ul>
+<p>With 72 results, a few can pass by chance alone, so a setup that passes in most of its 9 pairs means more than one that passes once.
+Win rate depends on the stop and limit: a far stop with a near limit wins more often, but its losses are bigger. Average return is the better comparison.</p>
+<footer>Just the Data. Research only, not trading advice. Results assume every trade is filled exactly at its stop or limit, with no trading costs. Prices join one futures contract to the next, which can create price jumps a trader would not have had. Data: CFTC Commitments of Traders. Prices: Yahoo Finance continuous futures.</footer>
 </div></body></html>
